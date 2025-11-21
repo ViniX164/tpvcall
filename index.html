@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TPV Call</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f5faff;
+    --card: #ffffff;
+    --text: #09364a;
+    --muted: #6b8aa0;
+    --primary: #24b4ff; /* ciano */
+    --primary-2: #1299dd;
+    --glass: rgba(255,255,255,0.6);
+  }
+  [data-theme="dark"]{
+    --bg: #071226;
+    --card: #0b1b2a;
+    --text: #dff6ff;
+    --muted: #9fcbe6;
+    --primary: #2bd1ff;
+    --primary-2: #11a6d9;
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(180deg,var(--bg), #eaf9ff 60%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* Header */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 26px;
+    gap:16px;
+    background:var(--glass);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .brand{
+    display:flex;flex-direction:column;align-items:flex-start;gap:0;
+  }
+  .brand .logo{font-size:36px;font-weight:800;color:var(--primary);letter-spacing:1px}
+  .brand .subtitle{font-size:12px;color:var(--muted);margin-top:-4px}
+
+  .controls{display:flex;gap:12px;align-items:center}
+  .search{padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--card);min-width:220px}
+
+  /* Dark toggle */
+  .toggle{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;cursor:pointer;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:white;font-weight:600;font-size:13px
+  }
+
+  /* Layout */
+  .main{
+    display:flex;gap:28px;padding:28px;max-width:1100px;margin:20px auto;align-items:flex-start
+  }
+  .col{flex:1}
+
+  .card{
+    background:var(--card);
+    border-radius:16px;padding:20px;box-shadow:0 12px 30px rgba(9,54,74,0.06);
+  }
+
+  /* Login centered */
+  #loginView{display:flex;align-items:center;justify-content:center;min-height:74vh}
+  .login-card{width:380px;border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:14px;align-items:center}
+  .login-title{font-size:56px;color:var(--primary);font-weight:800}
+  .login-sub{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));outline:none}
+  [data-theme="dark"] .input{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));border:1px solid rgba(255,255,255,0.03)}
+  .btn-primary{padding:12px 18px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:white;font-weight:700;cursor:pointer;width:100%}
+
+  /* Call UI */
+  .call-actions{display:flex;gap:12px;margin-top:12px}
+  .btn-ghost{padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+  h2{margin:0 0 8px 0;color:var(--primary-2)}
+
+  .call-screen{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px}
+  .avatar{width:140px;height:140px;border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+  .status{font-size:15px;color:var(--muted)}
+  .timer{font-weight:700;font-size:22px;color:var(--primary-2)}
+
+  /* Footer small */
+  .small{font-size:12px;color:var(--muted)}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .main{flex-direction:column;padding:18px}
+    header{flex-direction:column;gap:12px;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">TPV</div>
+    <div class="subtitle">Tpv Call</div>
+  </div>
+  <div class="controls">
+    <input class="search" placeholder="Pesquisar funções..." aria-label="Pesquisar">
+    <div id="themeToggle" class="toggle">Dark</div>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div id="loginView">
+  <div class="card login-card">
+    <div class="login-title">TPV</div>
+    <div class="login-sub">Entre com sua conta TPV para acessar</div>
+    <input id="user" class="input" placeholder="Usúario Tpv">
+    <input id="pass" type="password" class="input" placeholder="Senha">
+    <button class="btn-primary" onclick="login()">Fazer login</button>
+    <div class="small">Usuário de teste: <strong>tpv.com.br</strong> • Senha: <strong>tpvcall</strong></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+  <div class="main">
+    <div class="col">
+      <div class="card">
+        <h2>Fazer chamada</h2>
+        <div class="small">Digite até 9 dígitos</div>
+        <input id="numcall" class="input" maxlength="9" placeholder="Digite o número">
+        <div class="call-actions">
+          <button class="btn-primary" onclick="startCall()">Ligar</button>
+          <button class="btn-ghost" onclick="clearCallArea()">Limpar</button>
+        </div>
+        <div id="callArea"></div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <h2>Receber chamada</h2>
+        <div class="small">Simula uma chamada recebida</div>
+        <div class="call-actions" style="margin-top:10px">
+          <button class="btn-primary" onclick="receiveCall()">Receber chamada</button>
+          <button class="btn-ghost" onclick="clearReceiveArea()">Limpar</button>
+        </div>
+        <div id="receiveArea" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img id="previewAvatar" class="avatar" src="https://img.freepik.com/vetores-gratis/circulos-de-utilizadores-definidos_78370-4704.jpg?semt=ais_hybrid&w=740&q=80" alt="Avatar de chamada">
+        <div style="text-align:center">
+          <div class="status">Imagem atual da chamada</div>
+          <div class="small" style="margin-top:6px">Para trocar a imagem, substitua o atributo <code>src</code> do elemento <code>#previewAvatar</code> no código HTML.</div>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">Informações</div>
+            <div class="small">Painel de controle TPV — versão demo</div>
+          </div>
+        </div>
+        <div style="margin-top:12px" class="small">Dica: Ative o modo escuro com o botão no canto superior direito.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Theme handling
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(theme){
+  if(theme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  localStorage.setItem('tpv_theme', theme);
+  themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
+}
+// load
+const saved = localStorage.getItem('tpv_theme') || 'light';
+applyTheme(saved);
+themeToggle.addEventListener('click', ()=>{
+  const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// LOGIN
+function login(){
+  const u = document.getElementById('user').value.trim();
+  const p = document.getElementById('pass').value;
+  if(u === 'tpv.com.br' && p === 'tpvcall'){
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  } else {
+    alert('Login incorreto — verifique usuário e senha.');
+  }
+}
+
+// Utilities to clear
+function clearCallArea(){ document.getElementById('callArea').innerHTML = ''; }
+function clearReceiveArea(){ document.getElementById('receiveArea').innerHTML = ''; }
+
+// FAZER CHAMADA
+function startCall(){
+  const num = document.getElementById('numcall').value.trim();
+  if(!num) return alert('Digite um número!');
+  const avatar = document.getElementById('previewAvatar').src;
+  const area = document.getElementById('callArea');
+  area.innerHTML = `\n    <div class="call-screen card" style="margin-top:12px">\n      <img class=\"avatar\" src=\"${avatar}\" alt=\"avatar\">\n      <div class=\"status\">Ligando para: <strong>${num}</strong></div>\n      <div class=\"small\">Aguardando atendimento...</div>\n    </div>\n  `;
+
+  setTimeout(()=>{
+    let seconds = 0;
+    area.innerHTML = `\n      <div class=\"call-screen card\">\n        <img class=\"avatar\" src=\"${avatar}\">\n        <div class=\"status\">Em ligação com: <strong>${num}</strong></div>\n        <div class=\"timer\" id=\"timer\">0:00</div>\n        <div style=\"margin-top:10px;display:flex;gap:10px\">\n          <button class=\"btn-primary\" onclick=\"endCall()\">Desligar</button>\n        </div>\n      </div>\n    `;
+    const timer = document.getElementById('timer');
+    window.callInterval = setInterval(()=>{
+      seconds++;
+      timer.textContent = `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+    },1000);
+  },5000);
+}
+function endCall(){ clearInterval(window.callInterval); document.getElementById('callArea').innerHTML = ''; }
+
+// RECEBER CHAMADA
+function receiveCall(){
+  const avatar = document.getElementById('previewAvatar').src;
+  const num = String(Math.floor(Math.random()*900000000)+100000000);
+  const area = document.getElementById('receiveArea');
+  let seconds = 0;
+  area.innerHTML = `\n    <div class=\"call-screen card\">\n      <img class=\"avatar\" src=\"${avatar}\">\n      <div class=\"status\">Ligação de: <strong>${num}</strong></div>\n      <div class=\"timer\" id=\"timer2\">0:00</div>\n      <div style=\"margin-top:10px;display:flex;gap:10px\">\n        <button class=\"btn-primary\" onclick=\"endReceive()\">Desligar</button>\n      </div>\n    </div>\n  `;
+  const timer = document.getElementById('timer2');
+  window.receiveInterval = setInterval(()=>{
+    seconds++;
+    timer.textContent = `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+  },1000);
+}
+function endReceive(){ clearInterval(window.receiveInterval); document.getElementById('receiveArea').innerHTML = ''; }
+
+</script>
+</body>
+</html>
